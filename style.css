@@ -1,0 +1,58 @@
+/* ===== STYLE KNOBS: change these to restyle the whole site ===== */
+:root {
+  --bg: #f7f5f0;
+  --text: #1f2421;
+  --muted: #5c645f;
+  --accent: #2e6b4f;        /* links, active tab */
+  --rule: #dcd8ce;          /* divider lines */
+  --placeholder: #9aa19c;   /* "coming soon" text */
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-head: "Inter", system-ui, sans-serif;
+  --max-width: 46rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161a18;
+    --text: #e6e8e4;
+    --muted: #a2aaa5;
+    --accent: #7fc4a1;
+    --rule: #2c332f;
+    --placeholder: #6d756f;
+  }
+}
+/* ================================================================ */
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.6 var(--font-body); }
+header, main, footer { max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: .5rem 1.5rem; padding-top: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+header .name { font: 700 1.1rem var(--font-head); color: var(--text); text-decoration: none; }
+nav { display: flex; gap: 1.25rem; font: .95rem var(--font-head); }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a.active { color: var(--accent); }
+nav a.active { font-weight: 600; }
+
+main { padding-top: 2rem; padding-bottom: 3rem; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; }
+h1 { font-size: 1.9rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1rem; margin: 0 0 .2rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+
+.intro { display: flex; gap: 1.75rem; align-items: flex-start; }
+.intro img { width: 200px; border-radius: 8px; flex-shrink: 0; }
+.intro p:first-of-type { margin-top: 0; }
+@media (max-width: 600px) {
+  .intro { flex-direction: column; }
+  .intro img { width: 160px; }
+}
+
+.item { margin-bottom: 1.5rem; }
+.item p { margin: .2rem 0; }
+.meta { color: var(--muted); font-size: .9rem; }
+.placeholder { color: var(--placeholder); font-style: italic; }
+
+footer { padding-top: 1.25rem; padding-bottom: 2rem; border-top: 1px solid var(--rule);
+  color: var(--muted); font: .8rem var(--font-head); }
